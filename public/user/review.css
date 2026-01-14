@@ -1,0 +1,38 @@
+.head{
+    margin-top: 70px;
+    text-align: center;
+    font-size: 58px;
+    font-weight: 700;
+    border-bottom: 2px solid #C4925B ;
+    margin-bottom: 30px;
+}
+.review{
+    box-shadow: 0px 3px 7px 10px grey;
+    padding: 20px 50px;
+    background-color: #C4925B;
+    text-align: justify;
+    margin-bottom: 30px;
+    border-radius: 20px; 
+}
+.review .user{
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.review .stylish{
+    text-transform: capitalize;
+    color: black;
+}
+.review .service{
+    text-transform: capitalize;
+    color: black;
+}
+.review .service i{
+    color: black;
+}
+.review .msg{
+    text-transform: capitalize;
+    color: black;
+}
+.review .msg i{
+    font-size: 19px;
+}

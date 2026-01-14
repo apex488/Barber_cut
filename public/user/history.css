@@ -1,0 +1,9 @@
+.work{
+    margin-top: 100px;
+    margin-bottom: 80px;
+}
+.work h1{
+    font-size: 58px;
+    font-weight: 700;
+    border-bottom: 2px solid #bf925b;
+}

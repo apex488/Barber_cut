@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class stock extends Model
+{
+    public function supplier(){
+        return $this->belongsTo(supplier::class , 'supplier_id');
+    }
+}
