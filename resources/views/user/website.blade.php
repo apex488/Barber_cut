@@ -91,8 +91,8 @@
     		<div class="col-md-10 ftco-animate">
 				@if (session('success'))
 					<div class="alert alert-success" role="alert">
-  {{session('success')}}
-</div>
+                      {{session('success')}}
+            </div>
 				@endif
     		<form action="{{route('appointment')}}" class="appointment-form" method="post">
 				@csrf
@@ -198,6 +198,34 @@
 	              <input type="submit" value="Make an Appointment" class="btn btn-primary">
 	            </div>
 	        </form>
+<a href="/download-ics/123" class="btn " download="appointment.ics" style="padding:18px 30px; background-color:#BF925B; color:white; display: block; margin: 0 auto;">
+    Add to iCal / Apple / Google Calendar
+</a>
+
+<script>
+document.querySelector('form').addEventListener('submit', function () {
+
+    let date = document.getElementById('appointment_date').value;
+    let time = document.getElementById('appointment_time').value;
+
+    let start = date.replace(/-/g, '') + 'T' + time.replace(':', '') + '00';
+    let end   = date.replace(/-/g, '') + 'T' + (parseInt(time.split(':')[0])+1) + time.split(':')[1] + '00';
+
+    let icsContent =
+`BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:Salon Appointment
+DTSTART:${start}
+DTEND:${end}
+DESCRIPTION:Your salon appointment is scheduled.
+END:VEVENT
+END:VCALENDAR`;
+
+    let blob = new Blob([icsContent], { type: 'text/calendar' });
+    document.getElementById('icalLink').href = URL.createObjectURL(blob);
+});
+</script>
 <script>
 document.getElementById('serviceselect').addEventListener('change', function () {
     let id = this.value;
@@ -425,23 +453,81 @@ document.getElementById('serviceselect').addEventListener('change', function () 
 			          <h2 class="mb-0">Happy Customer</h2>
 			        </div>
 	            <div class="carousel-testimony owl-carousel ftco-animate">
-					@foreach ($marge as $marge)
-				  <div class="item">
+	              <div class="item">
 	                <div class="testimony-wrap pb-4">
 	                  <div class="text">
-	                    <p class="mb-4">{{$marge->description}}</p>
+	                    <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
 	                  </div>
 	                  <div class="d-flex">
 		                  <div class="user-img" style="background-image: url(user/images/stylist-1.jpg)">
 		                  </div>
 		                  <div class="pos ml-3">
 		                  	<p class="name">Jeff Nucci</p>
-		                    <span class="position">{{$marge->name}}</span>
+		                    <span class="position">Businessman</span>
 		                  </div>
 		                </div>
 	                </div>
 	              </div>
-					@endforeach
+	              <div class="item">
+	                <div class="testimony-wrap pb-4">
+	                  <div class="text">
+	                    <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+	                  </div>
+	                  <div class="d-flex">
+		                  <div class="user-img" style="background-image: url(user/images/stylist-2.jpg)">
+		                  </div>
+		                  <div class="pos ml-3">
+		                  	<p class="name">Jeff Nucci</p>
+		                    <span class="position">Businessman</span>
+		                  </div>
+		                </div>
+	                </div>
+	              </div>
+	              <div class="item">
+	                <div class="testimony-wrap pb-4">
+	                  <div class="text">
+	                    <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+	                  </div>
+	                  <div class="d-flex">
+		                  <div class="user-img" style="background-image: url(user/images/stylist-3.jpg)">
+		                  </div>
+		                  <div class="pos ml-3">
+		                  	<p class="name">Jeff Nucci</p>
+		                    <span class="position">Businessman</span>
+		                  </div>
+		                </div>
+	                </div>
+	              </div>
+	              <div class="item">
+	                <div class="testimony-wrap pb-4">
+	                  <div class="text">
+	                    <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+	                  </div>
+	                  <div class="d-flex">
+		                  <div class="user-img" style="background-image: url(user/images/stylist-4.jpg)">
+		                  </div>
+		                  <div class="pos ml-3">
+		                  	<p class="name">Jeff Nucci</p>
+		                    <span class="position">Businessman</span>
+		                  </div>
+		                </div>
+	                </div>
+	              </div>
+	              <div class="item">
+	                <div class="testimony-wrap pb-4">
+	                  <div class="text">
+	                    <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+	                  </div>
+	                  <div class="d-flex">
+		                  <div class="user-img" style="background-image: url(user/images/stylist-5.jpg)">
+		                  </div>
+		                  <div class="pos ml-3">
+		                  	<p class="name">Jeff Nucci</p>
+		                    <span class="position">Businessman</span>
+		                  </div>
+		                </div>
+	                </div>
+	              </div>
 	            </div>
 	          </div>
           </div>

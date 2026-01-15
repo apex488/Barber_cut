@@ -9,8 +9,7 @@ use App\Http\Controllers\recepController;
 use App\Http\Controllers\stylishController;
 use App\Http\Middleware\validuser;
 use App\Http\Middleware\adminrole;
-
-
+use App\Models\appointment;
 
 Route::get('/', function () {
     return view('welcome');
@@ -48,6 +47,14 @@ route::get('/admin.side',[adminController::class,"adminside"])->name('admin.side
 route::get('/receppage',[recepController::class,"recep"])->name('recep');
 //appointment page
 route::get('/apointpage',[recepController::class,"apointpage"])->name('apointpage');
+//appointment approved
+route::get('/apointapped/{id}',[recepController::class,"apointapped"])->name('apointapped');
+//appointment cancel
+route::get('/apointcancel/{id}',[recepController::class,"apointcancel"])->name('apointcancel');
+//appointment edit
+route::get('/apointedit/{id}',[recepController::class,"apointedit"])->name('apointedit');
+//appointment update
+route::post('/apointupdate/{id}',[recepController::class,"apointupdate"])->name('apointupdate');
 
 //stylish interface=>dashboard
 //dashboard page
@@ -214,3 +221,14 @@ route::post('/formsend/{id}',[adminController::class,'formsend'])->name('formsen
 
 //low stock=>automailsen=>interface
 route::get('/lowstockautomail',[adminController::class,"lowstockautomail"])->name('lowstockautomail');
+
+//ics calender download
+
+Route::get('/download-ics/{id}', function($id){
+    $appointment = Appointment::find($id);
+    $content = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:{$appointment->name}\nDTSTART:{$appointment->start_time}\nDTEND:{$appointment->end_time}\nEND:VEVENT\nEND:VCALENDAR";
+    
+    return response($content)
+           ->header('Content-Type', 'text/calendar')
+           ->header('Content-Disposition', 'attachment; filename="appointment.ics"');
+});

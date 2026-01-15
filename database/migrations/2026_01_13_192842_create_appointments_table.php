@@ -25,6 +25,7 @@ return new class extends Migration
             $table->bigInteger('number');
             $table->string('message');
             $table->string('status')->default('pending');
+            $table->string('ical_file')->nullable();
             $table->timestamps();
         });
     }

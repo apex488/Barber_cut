@@ -12,6 +12,7 @@ use App\Models\opinion;
 use App\Models\service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class userController extends Controller
 {
@@ -23,9 +24,8 @@ class userController extends Controller
         $data=employee::all();
         $worker=employee::all();
         $employee=employee::with('cetagory')->get();
-        $marge=employee::all();
         $deal = deal::with('services')->limit(4)->get();
-        return view('user.website' , compact('result' , 'data' ,'service','services', 'worker', 'secserve','employee' , 'marge' , 'deal'));
+        return view('user.website' , compact('result' , 'data' ,'service','services', 'worker', 'secserve','employee'  , 'deal'));
     }
     function deal(){
         
@@ -165,6 +165,31 @@ function appointment(Request $req){
     $result->number=$data['number'];
     $result->message=$data['message'];
     $result->status= 'pending';
+    $result->save();
+
+
+      $start = date('Ymd\THis', strtotime($result->date.' '.$result->time));
+    $end   = date('Ymd\THis', strtotime($result->date.' '.$result->time.' +1 hour'));
+
+    $icalContent = "BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Salon Appointment//EN
+BEGIN:VEVENT
+UID:{$result->id}@salon.com
+DTSTAMP:".gmdate('Ymd\THis\Z')."
+DTSTART:$start
+DTEND:$end
+SUMMARY:Salon Appointment
+DESCRIPTION:Your salon appointment has been scheduled.
+END:VEVENT
+END:VCALENDAR";
+
+    // iCal file save
+    $fileName = 'appointment_'.$result->id.'.ics';
+    Storage::disk('public')->put('ical/'.$fileName, $icalContent);
+
+    // iCal file path save (optional but recommended)
+    $result->ical_file = $fileName;
     $result->save();
 
     if($result){
