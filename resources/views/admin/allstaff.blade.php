@@ -30,7 +30,7 @@
                             <td>{{$result->number}}</td>
                             <td>{{$result->address}}</td>
                             <td>{{$result->gender}}</td>
-                            <td><img src="{{url('storage/staff',$result->image)}}" alt="" style="width:50px ; height:50px;"></td>
+                            <td><img src="{{asset('storage/staff',$result->image)}}" alt="" style="width:50px ; height:50px;"></td>
                             <td>{{$result->cetagory->name}}</td>
                             <td>
                                 <a href="{{route('staffdelete' ,$result->id)}}"><i class="fa-solid fa-trash-can text-danger"></i></a>||
