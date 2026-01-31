@@ -17,7 +17,7 @@
                                 <select name="supplier_id" class="form-control mt-3">
                                     <option value="">SelectSupplier</option>
                                     @foreach ($data as $data )
-                                        <option value="{{$data->supplier->id}}">{{$data->supplier->name}}</option>
+                                        <option value="{{$data->supplier->id}}"{{$data->supplier->id == $data->supplier->id ? 'selected' : '' }}>{{$data->supplier->name}}</option>
                                     @endforeach
 
                                 </select>
