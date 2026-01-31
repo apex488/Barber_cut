@@ -24,8 +24,8 @@
                             <td>{{$result->image}}</td>
                             <td>{{$result->description}}</td>
                             <td>
-                                <a href="{{route('cetagorydelete', $result->id)}}"><i class="fa-solid fa-trash-can text-danger"></i></a>||
-                                <a href="{{route('cetagoryedit',$result->id)}}"><i class="fa-solid fa-file-pen text-success"></i></a>
+                                <a class="btn btn-danger" href="{{route('cetagorydelete', $result->id)}}"><i class="fa-solid fa-trash-can text-light"></i></a>
+                                <a class="btn btn-success" href="{{route('cetagoryedit',$result->id)}}"><i class="fa-solid fa-file-pen text-light"></i></a>
                             </td>
                         </tr>
                     @endforeach

@@ -24,8 +24,8 @@
                             <td>{{$result->mail}}</td>
                             <td>{{$result->message}}</td>
                             <td>
-                                <a href="{{route('contactdelete', $result->id)}}"><i class="fa-solid fa-trash-can text-danger"></i></a>||
-                                <a href="{{route('contactedit',$result->id)}}"><i class="fa-solid fa-file-pen text-success"></i></a>
+                                <a class="btn btn-danger" href="{{route('contactdelete', $result->id)}}"><i class="fa-solid fa-trash-can text-light"></i></a>
+                                <a class="btn btn-success" href="{{route('contactedit',$result->id)}}"><i class="fa-solid fa-file-pen text-light"></i></a>
                             </td>
                         </tr>
                     @endforeach

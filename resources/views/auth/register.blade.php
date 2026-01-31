@@ -28,14 +28,14 @@
                          @error('password')
                           <p class="text-warning"> {{$message}} </p>
                         @enderror
-                        <select name="role" placeholder="UserRole" class="form-control mt-3">
+                        <!-- <select name="role" placeholder="UserRole" class="form-control mt-3">
                             <option value="Select Role" selected disabled>Select Role</option>
                             <option value="Receptionist">Receptionist</option>
                             <option value="Stylish">Stylish</option>
                         </select>
-                         @error('password')
+                         @error('role')
                           <p class="text-warning"> {{$message}} </p>
-                        @enderror
+                        @enderror -->
                         <button class="btn">Register</button>
                     </form>
                 </div>

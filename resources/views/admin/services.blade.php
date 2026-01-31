@@ -12,11 +12,11 @@
                     <tr>
                         <th>Id</th>
                         <th>ServiceName</th>
-                        <th>ServiceCetagory</th>
+                        <!-- <th>ServiceCetagory</th> -->
                         <th>ServicePrice</th>
                         <th>ServiceDuration</th>
                         <th>StylishName</th>
-                        <th>ServiceDescription</th>
+                        <!-- <th>ServiceDescription</th> -->
                         <th>Action</th>
                         <th>Add to Deal</th>
                         <th>Deal Name</th>
@@ -25,14 +25,14 @@
                         <tr>
                             <td>{{$result->id}}</td>
                             <td>{{$result->name}}</td>
-                            <td>{{$result->cetagory->name}}</td>
+                            <!-- <td>{{$result->cetagory->name}}</td> -->
                             <td>{{$result->price}}</td>
                             <td>{{$result->duration}}</td>
                             <td>{{$result->employee->name}}</td>
-                            <td>{{$result->description}}</td>
+                            <!-- <td>{{$result->description}}</td> -->
                             <td>
-                                <a href="{{route('servicedelete' , $result->id)}}"><i class="fa-solid fa-trash-can text-danger"></i></a>||
-                                <a href="{{route('serviceedit', $result->id)}}"><i class="fa-solid fa-file-pen text-success"></i></a>
+                                <a class="btn btn-danger" href="{{route('servicedelete' , $result->id)}}"><i class="fa-solid fa-trash-can text-light"></i></a>
+                                <a class="btn btn-success" href="{{route('serviceedit', $result->id)}}"><i class="fa-solid fa-file-pen text-light"></i></a>
                             </td>
                             <td><a class="btn btn-primary" href="{{route('dealpage')}}">Deal Form</a></td>
                             <td><a class="btn btn-primary" href="{{route('dealname')}}">Deal Name</a></td>

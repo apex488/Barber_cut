@@ -198,34 +198,6 @@
 	              <input type="submit" value="Make an Appointment" class="btn btn-primary">
 	            </div>
 	        </form>
-<a href="/download-ics/123" class="btn " download="appointment.ics" style="padding:18px 30px; background-color:#BF925B; color:white; display: block; margin: 0 auto;">
-    Add to iCal / Apple / Google Calendar
-</a>
-
-<script>
-document.querySelector('form').addEventListener('submit', function () {
-
-    let date = document.getElementById('appointment_date').value;
-    let time = document.getElementById('appointment_time').value;
-
-    let start = date.replace(/-/g, '') + 'T' + time.replace(':', '') + '00';
-    let end   = date.replace(/-/g, '') + 'T' + (parseInt(time.split(':')[0])+1) + time.split(':')[1] + '00';
-
-    let icsContent =
-`BEGIN:VCALENDAR
-VERSION:2.0
-BEGIN:VEVENT
-SUMMARY:Salon Appointment
-DTSTART:${start}
-DTEND:${end}
-DESCRIPTION:Your salon appointment is scheduled.
-END:VEVENT
-END:VCALENDAR`;
-
-    let blob = new Blob([icsContent], { type: 'text/calendar' });
-    document.getElementById('icalLink').href = URL.createObjectURL(blob);
-});
-</script>
 <script>
 document.getElementById('serviceselect').addEventListener('change', function () {
     let id = this.value;

@@ -16,6 +16,7 @@
                     <th>Deal_Buyer_Name</th>
                     <th>Total Amount</th>
                     <th>Invoice</th>
+                    <th>Cancel</th>
                 </tr>
                 @foreach ($data as $data)
                     <tr>
@@ -24,7 +25,12 @@
                         <td>{{ Auth::user()->name }}</td>
                         <td>{{$data->totalamount}}</td>
                         <td>
-                            <a class="btn btn-primary" href="">Get Bill</a>
+                            <a class="btn btn-primary" href="{{route('pdf' , $data->id)}}">Get Bill</a>
+                        </td>
+                        <td>
+                            <a class="btn btn-danger" href="{{route('cancel' , $data->id)}}">
+                                <i class="fa-solid fa-xmark text-light"></i>
+                            </a>
                         </td>
                     </tr>
                     

@@ -29,8 +29,8 @@
                         <td>{{$result->mail}}</td>
                         <td>{{$result->role}}</td>
                         <td>
-                            <a href="{{route('userdelete',$result->id)}}"><i class="fa-solid fa-trash-can text-danger"></i></a>||
-                            <a href="{{route('useredit',$result->id)}}"><i class="fa-solid fa-file-pen text-success"></i></a>
+                            <a class="btn btn-danger" href="{{route('userdelete',$result->id)}}"><i class="fa-solid fa-trash-can text-light"></i></a>
+                            <a class="btn btn-success" href="{{route('useredit',$result->id)}}"><i class="fa-solid fa-file-pen text-light"></i></a>
                         </td>
                     </tr>
                 @endforeach

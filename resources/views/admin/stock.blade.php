@@ -33,8 +33,8 @@
                             </td>
                             <td>{{$result->price}}</td>
                              <td>
-                                <a href="{{route('stockdelete' , $result->id)}}"><i class="fa-solid fa-trash-can text-danger"></i></a>||
-                                <a href="{{route('stockedit', $result->id)}}"><i class="fa-solid fa-file-pen text-success"></i></a>
+                                <a class="btn btn-danger" href="{{route('stockdelete' , $result->id)}}"><i class="fa-solid fa-trash-can text-light"></i></a>
+                                <a class="btn btn-success" href="{{route('stockedit', $result->id)}}"><i class="fa-solid fa-file-pen text-light"></i></a>
                             </td>
                             <td><a class="btn btn-primary" href="{{route('insertinventory',$result->id)}}">Inventory Form</a></td>
                         </tr>
